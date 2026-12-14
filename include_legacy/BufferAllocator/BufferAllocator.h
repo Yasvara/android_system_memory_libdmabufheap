@@ -76,9 +76,13 @@ class BufferAllocator {
      * configuration.
      * @heap_name: name of the heap to allocate in.
      * @len: size of the allocation.
+     * @buf_name: name for the dmabuf. Length should not exceed DMA_BUF_NAME_LEN.
      * @heap_flags: flags passed to heap.
      * @legacy_align: alignment value used only by legacy ION
      */
+    int Alloc(const std::string& heap_name, size_t len, const std::string& buf_name,
+              unsigned int heap_flags = 0);
+
     int Alloc(const std::string& heap_name, size_t len, unsigned int heap_flags = 0);
 
     [[deprecated("ION support will be removed in 2026")]]
@@ -97,9 +101,13 @@ class BufferAllocator {
      * configuration.
      * @cpu_access: indicates if CPU access of the buffer is expected.
      * @len: size of the allocation.
+     * @buf_name: the name for the dmabuf. Length should not exceed DMA_BUF_NAME_LEN.
      * @heap_flags: flags passed to heap.
      * @legacy_align: alignment value used only by legacy ION
      */
+    int AllocSystem(bool cpu_access, size_t len, const std::string& buf_name,
+                    unsigned int heap_flags = 0);
+
     int AllocSystem(bool cpu_access, size_t len, unsigned int heap_flags = 0);
 
     [[deprecated("ION support will be removed in 2026")]]
